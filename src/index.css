@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --browser-accent: #2563eb;
+  --browser-accent-hover: #1d4ed8;
+  --browser-accent-soft: rgba(37, 99, 235, 0.1);
+}
+
+[data-accent="cobalt"] {
+  --browser-accent: #2563eb;
+  --browser-accent-hover: #1d4ed8;
+  --browser-accent-soft: rgba(37, 99, 235, 0.12);
+}
+
+[data-accent="emerald"] {
+  --browser-accent: #059669;
+  --browser-accent-hover: #047857;
+  --browser-accent-soft: rgba(5, 150, 105, 0.12);
+}
+
+[data-accent="amber"] {
+  --browser-accent: #d97706;
+  --browser-accent-hover: #b45309;
+  --browser-accent-soft: rgba(217, 119, 6, 0.14);
+}
+
+[data-accent="rose"] {
+  --browser-accent: #e11d48;
+  --browser-accent-hover: #be123c;
+  --browser-accent-soft: rgba(225, 29, 72, 0.12);
+}
+
+[data-accent="slate"] {
+  --browser-accent: #475569;
+  --browser-accent-hover: #334155;
+  --browser-accent-soft: rgba(71, 85, 105, 0.14);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar for tab strip and bookmarks bar */
+.browser-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 6px;
+}
+
+.browser-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.browser-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+.browser-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+.dark .browser-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+}
+
+.dark .browser-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes pageProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(-15%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-page-progress {
+  animation: pageProgress 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.accent-bg {
+  background-color: var(--browser-accent);
+}
+
+.accent-bg:hover {
+  background-color: var(--browser-accent-hover);
+}
+
+.accent-text {
+  color: var(--browser-accent);
+}
+
+.accent-soft {
+  background-color: var(--browser-accent-soft);
+}
+
+.accent-ring:focus-visible,
+.accent-focus:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--browser-accent-soft);
+  border-color: var(--browser-accent);
+}
